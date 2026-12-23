@@ -41,10 +41,12 @@ University of British Columbia, and the full write-up is [report.pdf](report.pdf
 
 ### Gene set and library size
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/bic-winners-dark.svg">
   <img src=".github/assets/bic-winners-light.svg" width="100%" alt="Stacked bars of the share of genes won by each distribution under BIC. Highly variable genes only, no offset: NB 99.1%, zero-inflated 0.9%. All genes, no offset: Poisson 51.9%, NB 43.6%, zero-inflated 4.4%. All genes, library-size offset: Poisson 56.2%, NB 39.8%, zero-inflated 4.0%.">
 </picture>
+</p>
 
 The Seurat v3 method picks highly variable genes (HVGs) because their variance
 exceeds the empirical mean-variance trend, so a contest between Poisson and NB on
@@ -56,13 +58,13 @@ comparison above measures how far it shifts the result.
 A per-cell library-size offset moves about 4 more percentage points from NB to
 Poisson. The table gives all five settings.
 
-| Genes | Offset | Cells per fit | Tests | Poisson | NB | ZIP | ZINB | ΔBIC > 10 |
+| Genes | Offset | Cells per fit | Tests | Poisson | NB | ZIP | ZINB | ΔBIC&nbsp;>&nbsp;10 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| HVGs | none | 2,694 | 1,719 | 0.0% | 99.1% | 0.2% | 0.6% | 0.3% |
-| All | none | 2,694 | 9,107 | 51.9% | 43.6% | 4.2% | 0.2% | 0.1% |
-| All | library size | 2,694 | 9,107 | 56.2% | 39.8% | 3.5% | 0.5% | 0.3% |
-| All, per cluster | none | 130 to 601 | 58,614 | 85.1% | 12.4% | 2.3% | 0.2% | 0.1% |
-| All, per cluster | library size | 130 to 601 | 58,614 | 86.5% | 11.2% | 1.9% | 0.4% | 0.3% |
+| HVGs | no | 2,694 | 1,719 | 0.0% | 99.1% | 0.2% | 0.6% | 0.3% |
+| All | no | 2,694 | 9,107 | 51.9% | 43.6% | 4.2% | 0.2% | 0.1% |
+| All | yes | 2,694 | 9,107 | 56.2% | 39.8% | 3.5% | 0.5% | 0.3% |
+| All, by cluster | no | 130–601 | 58,614 | 85.1% | 12.4% | 2.3% | 0.2% | 0.1% |
+| All, by cluster | yes | 130–601 | 58,614 | 86.5% | 11.2% | 1.9% | 0.4% | 0.3% |
 
 A test is one gene, or one gene in one cluster in the last two rows. The last
 column is the share of tests in which the better of ZIP and ZINB beats the better
@@ -183,7 +185,7 @@ pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.t
 └── data/
     ├── figures/                     Figures of the report, PDF and PNG
     ├── pbmc3k_processed.h5ad        Counts, clusters, and cell types
-    ├── fit_results_*.csv            Fits on all cells and per cluster, with and without the offset
+    ├── fit_results_*.csv            Fits, pooled and per cluster, with and without offset
     ├── model_selection_*.csv        BIC winners for the same four cases
     ├── scvi_results/                scVI models, metrics, and predictive checks
     └── glmpca_results/              GLM-PCA factors, embeddings, and metrics
