@@ -101,7 +101,8 @@ scVI and GLM-PCA were fitted to the top 2,000 HVGs with ten latent dimensions.
 - Per-cluster results depend on the Leiden resolution, which is 1.0 here.
 - Per-cluster fits use 130 to 601 cells, and BIC favours simpler models in small
   samples. Random subsets of the same sizes, with cell types mixed, already give
-  Poisson about 83% of its contests with NB, against 87% within clusters.
+  Poisson about 83% of its contests with NB, against 87% within clusters
+  ([`check_sample_size.py`](src/check_sample_size.py)).
 
 ## Methods
 
@@ -158,6 +159,7 @@ python 04_heterogeneity.py
 python 05_scvi.py
 python 05b_glmpca.py
 python 06_figures.py
+python check_sample_size.py      # optional: the random-subset check under Scope
 ```
 
 | Script | What it does | Minutes |
@@ -169,6 +171,9 @@ python 06_figures.py
 | `05_scvi.py` | Trains scVI with ZINB, NB, and Poisson likelihoods and runs posterior predictive checks | 7 |
 | `05b_glmpca.py` | Fits GLM-PCA with multinomial, Poisson, and NB families | 6 |
 | `06_figures.py` | Draws the eight figures of the report | 1 |
+
+`check_sample_size.py` is separate from the pipeline. It reads the outputs of the
+first four steps and takes about a minute.
 
 To rebuild the report, run this from the repository root:
 
@@ -184,7 +189,8 @@ pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.t
 ├── src/
 │   ├── config.py                    Paths, thresholds, and random seed
 │   ├── utils.py                     Distribution fitters, BIC, and the synthetic check
-│   └── 01_data.py … 06_figures.py   Pipeline scripts, listed above
+│   ├── 01_data.py … 06_figures.py   Pipeline scripts, listed above
+│   └── check_sample_size.py         Random-subset check, separate from the pipeline
 └── data/
     ├── figures/                     Figures of the report, PDF and PNG
     ├── pbmc3k_processed.h5ad        Counts, clusters, and cell types
@@ -201,9 +207,9 @@ dataset itself is not redistributed here.
 
 - **December 2026** (`main`): README reorganized, with a summary chart, the number
   of cells behind each fit, DOI links, and step times taken from the original run.
-  The random-subset check under Scope was run separately and is not part of the
-  pipeline. The report, analysis, code, and report figures are unchanged since
-  September.
+  `src/check_sample_size.py` was added for the random-subset check under Scope and
+  runs separately from the pipeline. The report, pipeline scripts, and report
+  figures are unchanged since September.
 - **September 2026**
   ([`7ba247d`](https://github.com/Redtropig/scrna-zero-inflation/commit/7ba247d35eedfd7bb7e759798afbf00c1db0b427)):
   revised report and README. The analysis, code, and figures are unchanged.
