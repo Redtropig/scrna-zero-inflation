@@ -99,6 +99,9 @@ scVI and GLM-PCA were fitted to the top 2,000 HVGs with ten latent dimensions.
 - ZIP and ZINB use one inflation probability per gene, so zero-inflation that
   varies between cells would be missed.
 - Per-cluster results depend on the Leiden resolution, which is 1.0 here.
+- Per-cluster fits use 130 to 601 cells, and BIC favours simpler models in small
+  samples. Random subsets of the same sizes, with cell types mixed, already give
+  Poisson about 83% of its contests with NB, against 87% within clusters.
 
 ## Methods
 
@@ -198,7 +201,9 @@ dataset itself is not redistributed here.
 
 - **December 2026** (`main`): README reorganized, with a summary chart, the number
   of cells behind each fit, DOI links, and step times taken from the original run.
-  The report, analysis, code, and report figures are unchanged since September.
+  The random-subset check under Scope was run separately and is not part of the
+  pipeline. The report, analysis, code, and report figures are unchanged since
+  September.
 - **September 2026**
   ([`7ba247d`](https://github.com/Redtropig/scrna-zero-inflation/commit/7ba247d35eedfd7bb7e759798afbf00c1db0b427)):
   revised report and README. The analysis, code, and figures are unchanged.
