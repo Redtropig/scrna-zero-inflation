@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="242" viewBox="0 0 880 242" role="img" aria-labelledby="t d">
+  <!-- bic-winners-dark.svg is this file with the other palette: only the :root line and this comment differ. Edit both.
+       Counts from data/model_selection_all_cells_{noff,offset}.csv.
+       Highly variable genes only, no offset: Poisson 0, NB 1704, ZIP or ZINB 15, of 1,719
+       All genes, no offset: Poisson 4729, NB 3973, ZIP or ZINB 405, of 9,107
+       All genes, library-size offset: Poisson 5122, NB 3623, ZIP or ZINB 362, of 9,107 -->
+  <title id="t">Which distribution wins by BIC</title>
+  <desc id="d">Stacked bars of the share of genes won by each distribution under BIC. Highly variable genes only, no offset: NB 99.1%, zero-inflated 0.9%. All genes, no offset: Poisson 51.9%, NB 43.6%, zero-inflated 4.4%. All genes, library-size offset: Poisson 56.2%, NB 39.8%, zero-inflated 4.0%.</desc>
+  <style>
+    :root { --fg: #1f2328; --muted: #59636e; --poi: #4c72b0; --nb: #dd8452; --zi: #a8325e; }
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 13px; fill: var(--fg); }
+    .title { font-size: 16px; font-weight: 600; }
+    .sub { font-size: 12.5px; font-weight: 400; fill: var(--muted); }
+    .lab { font-size: 13.5px; font-weight: 600; }
+    .end { font-weight: 600; }
+    .in-poi { font-weight: 600; fill: #ffffff; }
+    .in-nb { font-weight: 600; fill: #1f2328; }
+    .poi { fill: var(--poi); } .nb { fill: var(--nb); } .zi { fill: var(--zi); }
+  </style>
+  <text class="title" x="0" y="16">Which distribution wins by BIC</text>
+  <text class="sub" x="0" y="36">Share of genes won, with every gene fitted on the same 2,694 cells</text>
+  <rect class="poi" x="226" y="61" width="12" height="12" rx="3"/><text class="sub" x="244" y="71.5">Poisson</text>
+  <rect class="nb" x="308" y="61" width="12" height="12" rx="3"/><text class="sub" x="326" y="71.5">Negative Binomial (NB)</text>
+  <rect class="zi" x="476" y="61" width="12" height="12" rx="3"/><text class="sub" x="494" y="71.5">Zero-inflated (ZIP or ZINB)</text>
+  <text class="lab" x="0" y="107">Highly variable genes only</text>
+  <text class="sub" x="0" y="123">1,719 genes, no offset</text>
+  <rect class="nb" x="226.0" y="96" width="503.5" height="26" rx="4.0"/>
+  <text class="in-nb" x="237.0" y="113.5">NB 99.1%</text>
+  <rect class="zi" x="731.5" y="96" width="4.5" height="26" rx="2.2"/>
+  <text class="end" x="746" y="113.5">0.9%<tspan class="sub" dx="5">zero-inflated</tspan></text>
+  <text class="lab" x="0" y="163">All genes</text>
+  <text class="sub" x="0" y="179">9,107 genes, no offset</text>
+  <rect class="poi" x="226.0" y="152" width="262.8" height="26" rx="4.0"/>
+  <text class="in-poi" x="237.0" y="169.5">Poisson 51.9%</text>
+  <rect class="nb" x="490.8" y="152" width="220.5" height="26" rx="4.0"/>
+  <text class="in-nb" x="501.8" y="169.5">NB 43.6%</text>
+  <rect class="zi" x="713.3" y="152" width="22.7" height="26" rx="4.0"/>
+  <text class="end" x="746" y="169.5">4.4%</text>
+  <text class="lab" x="0" y="219">All genes</text>
+  <text class="sub" x="0" y="235">9,107 genes, library-size offset</text>
+  <rect class="poi" x="226.0" y="208" width="284.8" height="26" rx="4.0"/>
+  <text class="in-poi" x="237.0" y="225.5">Poisson 56.2%</text>
+  <rect class="nb" x="512.8" y="208" width="200.9" height="26" rx="4.0"/>
+  <text class="in-nb" x="523.8" y="225.5">NB 39.8%</text>
+  <rect class="zi" x="715.7" y="208" width="20.3" height="26" rx="4.0"/>
+  <text class="end" x="746" y="225.5">4.0%</text>
+</svg>
